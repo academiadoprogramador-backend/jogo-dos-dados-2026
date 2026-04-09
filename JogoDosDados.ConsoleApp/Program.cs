@@ -4,11 +4,20 @@
         2. O jogador e o computador jogam alternadamente.
         3. Cada turno, um dado é sorteado (valores entre 1 e 6) para determinar o avanço.
         4. Eventos especiais ocorrem em determinadas posições:
+            - Avanço extra (+3 casas):
+                - Posições: 5, 10, 15, 25
+
+            - Recuo (-2 casas):
+                - Posições: 7, 13, 20
+
+        5. O primeiro a alcançar ou ultrapassar a linha de chegada vence.
 */
 
 using System.Security.Cryptography;
 
 const int limiteLinhaChegada = 30;
+const int bonusAvancoExtra = 3;
+const int penalidadeRecuo = 2;
 
 while (true)
 {
@@ -34,7 +43,25 @@ while (true)
         Console.WriteLine("O número sorteado foi: " + resultadoJogador);
         Console.WriteLine("--------------------------------------");
 
-        Console.WriteLine($"Você está na posição: {posicaoJogador} de {limiteLinhaChegada}");
+        Console.WriteLine($"Você está na posição: {posicaoJogador} de {limiteLinhaChegada}.");
+
+        if (posicaoJogador == 5 || posicaoJogador == 10 || posicaoJogador == 15 || posicaoJogador == 25)
+        {
+            Console.WriteLine($"\nEvento: Avanço de {bonusAvancoExtra} casas!");
+
+            posicaoJogador += bonusAvancoExtra;
+
+            Console.WriteLine($"\nVocê está na posição: {posicaoJogador} de {limiteLinhaChegada}.");
+        }
+
+        else if (posicaoJogador == 7 || posicaoJogador == 13 || posicaoJogador == 20)
+        {
+            Console.WriteLine($"\nEvento: Recuo de {penalidadeRecuo} casas!");
+
+            posicaoJogador -= penalidadeRecuo;
+
+            Console.WriteLine($"\nVocê está na posição: {posicaoJogador} de {limiteLinhaChegada}.");
+        }
 
         if (posicaoJogador >= limiteLinhaChegada)
         {
